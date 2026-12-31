@@ -24,8 +24,6 @@ const links = [
     {links.map((link) => (
       <a href={link.href} aria-current={link.key === current ? 'page' : undefined}>{link.label}</a>
     ))}
-    <span class="nav-unavailable">Blogs <small>soon</small></span>
-    <span class="nav-unavailable">Résumé <small>soon</small></span>
     <a href="#contact" class="nav-contact">Let’s connect ↗</a>
   </nav>
   <details class="mobile-menu">
@@ -38,8 +36,6 @@ const links = [
           {link.label}
         </a>
       ))}
-      <span class="nav-unavailable">Blogs <small>coming soon</small></span>
-      <span class="nav-unavailable">Résumé <small>coming soon</small></span>
       <a href="#contact" class="nav-contact">Let’s connect ↗</a>
     </nav>
   </details>

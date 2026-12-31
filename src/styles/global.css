@@ -156,7 +156,7 @@ h3 {
   display: grid;
   grid-template-columns: 1.35fr 0.65fr;
   align-items: center;
-  gap: 8%;
+  column-gap: 8%;
   padding-top: 45px;
 }
 .hero .eyebrow {
@@ -541,7 +541,8 @@ h3 {
 }
 .case-content p,
 .case-content li {
-  font-size: 16px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   max-width: 520px;
 }
 .case-content li {
@@ -553,7 +554,7 @@ h3 {
 .case-visual {
   min-height: 340px;
   border: 1px solid var(--ink);
-  padding: 35px;
+  padding: clamp(16px, 4vw, 35px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -568,8 +569,12 @@ h3 {
 .case-visual strong {
   font: 400 28px 'Bebas Neue';
 }
+.case-visual small,
+.case-index {
+  font-size: 18px;
+}
 .case-visual b {
-  font: 400 15px 'Bebas Neue';
+  font: 400 18px var(--font-display);
   margin-top: 30px;
 }
 .teal {
@@ -611,7 +616,7 @@ h3 {
   display: block;
 }
 .transition p {
-  font-size: 12px;
+  font-size: 1rem;
   margin: 0;
 }
 .transition-arrow {
@@ -627,7 +632,7 @@ h3 {
   background: var(--teal);
   color: white;
   padding: 8px;
-  font: 400 12px 'Bebas Neue';
+  font: 400 17px var(--font-display);
 }
 .three-grid {
   display: grid;
@@ -733,10 +738,13 @@ footer a {
     margin-bottom: 55px;
   }
   .hero {
-    gap: 5%;
+    column-gap: 5%;
   }
   .hero-art {
     padding: 15px;
+  }
+  .art-spark {
+    right: -16px;
   }
   .window-body {
     min-height: 220px;
@@ -1168,17 +1176,26 @@ h3 {
   max-width: 600px;
   margin: 0 0 22px;
 }
-.hero-values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 25px;
+.featured-case {
+  display: block;
+  width: fit-content;
+  border-left: 4px solid var(--red);
+  padding-left: 16px;
+  margin-bottom: 28px;
+  text-decoration: none;
 }
-.hero-values span {
-  border: 1px solid var(--ink);
-  padding: 6px 10px;
-  font: 400 13px var(--font-display);
-  letter-spacing: 0.08em;
+.featured-case span {
+  display: block;
+  font: 400 18px/1.4 var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+.featured-case strong {
+  font: 400 clamp(24px, 2.2vw, 34px) / 1.2 var(--font-display);
+}
+.featured-case:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .window-kicker {
   font: 400 clamp(42px, 4vw, 60px) / 1 var(--font-script);
@@ -1213,7 +1230,6 @@ h3 {
 }
 .section-label,
 .eyebrow,
-.case-index,
 .hero-bottom {
   font-size: 15px;
   letter-spacing: 0.1em;
@@ -1222,7 +1238,7 @@ h3 {
   font-size: 36px;
 }
 .brand-full small {
-  font-size: 10px;
+  font-size: 13px;
 }
 .scroll-cue {
   font-size: 12px;
@@ -1254,7 +1270,6 @@ h3 {
 @media (max-width: 700px) {
   .section-label,
   .eyebrow,
-  .case-index,
   .hero-bottom {
     font-size: 13px;
   }
@@ -1871,17 +1886,7 @@ h3 {
 /* A shared navigation that stays usable when the full list no longer fits. */
 .nav .desktop-nav {
   gap: clamp(12px, 1.4vw, 24px);
-  font-size: 17px;
-}
-.nav .nav-unavailable {
-  color: #d0c8b9;
-  white-space: nowrap;
-  cursor: default;
-}
-.nav .nav-unavailable small {
-  font: 400 10px var(--font-body);
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 20px;
 }
 .nav a[aria-current='page'] {
   color: var(--yellow);
@@ -1896,7 +1901,7 @@ h3 {
   .mobile-menu {
     display: block;
     position: relative;
-    font: 400 18px var(--font-display);
+    font: 400 20px var(--font-display);
     letter-spacing: 0.05em;
   }
   .mobile-menu summary {
@@ -1927,12 +1932,11 @@ h3 {
     background: var(--ink);
     border: 1px solid var(--paper);
     padding: 12px;
-    font: 400 19px var(--font-display);
+    font: 400 20px var(--font-display);
     letter-spacing: 0.05em;
     box-shadow: 5px 5px 0 var(--teal);
   }
-  .nav .mobile-menu nav a,
-  .nav .mobile-menu .nav-unavailable {
+  .nav .mobile-menu nav a {
     display: block;
     padding: 12px 10px;
     white-space: normal;
@@ -1962,7 +1966,7 @@ h3 {
   flex-wrap: wrap;
   gap: 12px 25px;
   align-items: baseline;
-  font: 400 18px var(--font-display);
+  font: 400 20px var(--font-display);
   letter-spacing: 0.04em;
 }
 .footer-nav-links a {
@@ -1972,14 +1976,6 @@ h3 {
 .footer-nav-links a:hover {
   text-decoration: underline;
   color: var(--yellow);
-}
-.footer-unavailable {
-  color: #d3d3c7;
-}
-.footer-unavailable small {
-  font: 400 10px var(--font-body);
-  letter-spacing: 0;
-  text-transform: none;
 }
 .contact-footer {
   margin-top: 30px;
@@ -2221,7 +2217,7 @@ h3 {
 .job-read {
   display: inline-block;
   color: var(--red);
-  font: 400 15px var(--font-display);
+  font: 400 18px var(--font-display);
   letter-spacing: 0.08em;
   margin-top: 5px;
 }
