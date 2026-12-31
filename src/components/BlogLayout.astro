@@ -1,0 +1,47 @@
+---
+import Header from './Header.astro';
+import ContactFooter from './ContactFooter.astro';
+import '../styles/global.css';
+import '../styles/blog.css';
+import '@fontsource/bebas-neue/latin-400.css';
+import '@fontsource/caveat/latin-400.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  published?: string;
+  modified?: string;
+}
+
+const { title, description, canonical, published, modified } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f0e2" />
+    <meta name="author" content="Yash Chavda" />
+    <link rel="canonical" href={canonical ?? new URL(Astro.url.pathname, Astro.site)} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <title>{title} — Yash Chavda</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header current="blog" />
+    <main id="main">
+      <div class="blog wrap">
+        <slot />
+      </div>
+      <ContactFooter backHref="#main" />
+    </main>
+  </body>
+</html>

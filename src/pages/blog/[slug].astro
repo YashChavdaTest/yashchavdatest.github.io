@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import BlogLayout from '../../components/BlogLayout.astro';
+import { posts, formatDate } from '../../blog/posts';
+
+export function getStaticPaths() {
+  return posts.map(({ slug }, index) => ({ params: { slug }, props: { index } }));
+}
+
+const { index } = Astro.props;
+const post = posts[index];
+const { Body, published, modified } = post;
+const newer = posts[index - 1];
+const older = posts[index + 1];
+---
+
+<BlogLayout
+  title={post.title}
+  description={post.description}
+  canonical={post.original}
+  published={published}
+  modified={modified}
+>
+  <article class="post">
+    <header>
+      <a class="blog-link" href="/blog/">← All articles</a>
+      <h1>{post.title}</h1>
+      {post.subtitle && <p class="subtitle">{post.subtitle}</p>}
+      <p class="byline">
+        <strong>Yash Chavda</strong>
+        <time datetime={published}>{formatDate(published)}</time>
+        {modified && modified.slice(0, 10) !== published.slice(0, 10) && (
+          <span>Updated <time datetime={modified}>{formatDate(modified)}</time></span>
+        )}
+        <a href={post.original}>Original on Hashnode ↗</a>
+      </p>
+    </header>
+    {post.cover && (
+      <Image src={post.cover} alt={post.title} widths={[480, 960, 1440]} sizes="(max-width: 1067px) 95vw, 960px" quality={88} loading="eager" />
+    )}
+    <div class="post-body">
+      <Body />
+    </div>
+  </article>
+  <nav class="post-nav" aria-label="Article navigation">
+    <a class="blog-link" href="/blog/">All articles</a>
+    {newer && <a href={newer.href}><span class="blog-label">← Newer</span>{newer.title}</a>}
+    {older && <a href={older.href}><span class="blog-label">Older →</span>{older.title}</a>}
+  </nav>
+</BlogLayout>

@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import BlogLayout from '../../components/BlogLayout.astro';
+import { posts, formatDate } from '../../blog/posts';
+
+const [latest, ...archive] = posts;
+---
+
+<BlogLayout
+  title="Blog | Lines of Code, Lines of Life"
+  description="Yash Chavda’s writing on software testing, automation, AI and building personal projects."
+>
+  <header class="blog-masthead">
+    <p class="script">the blog</p>
+    <h1>Lines of Code, Lines of Life<span class="red">.</span></h1>
+  </header>
+  <article class="blog-feature">
+    <div>
+      <p class="blog-label">
+        <span class="red">Latest / </span><time datetime={latest.published}>{formatDate(latest.published)}</time>
+      </p>
+      <h2><a href={latest.href}>{latest.title}</a></h2>
+      <p>{latest.subtitle ?? latest.description}</p>
+      <a class="blog-link" href={latest.href}>Read article <span aria-hidden="true">→</span></a>
+    </div>
+    {latest.cover && (
+      <Image src={latest.cover} alt="" widths={[480, 800, 1400]} sizes="(max-width: 800px) 95vw, 45vw" loading="eager" />
+    )}
+  </article>
+  <section aria-labelledby="archive-title">
+    <h2 class="blog-label" id="archive-title">Earlier articles</h2>
+    <ol class="blog-list">
+      {archive.map(post => (
+        <li>
+          <time datetime={post.published}>{formatDate(post.published)}</time>
+          <div>
+            <h3><a href={post.href}>{post.title}</a></h3>
+            <p>{post.description}</p>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+</BlogLayout>
