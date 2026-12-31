@@ -1,0 +1,73 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { Image } from 'astro:assets';
+import image1 from './images/ManualWork-1.png';
+import image2 from './images/ManualWork-2.png';
+import image3 from './images/ManualWork-3.png';
+import image4 from './images/ManualWork-4.png';
+import image5 from './images/ManualWork-5.png';
+---
+
+<p><em>We have work to deliver and bills to pay. Nobody is handing out medals for doing everything the hard way.</em></p>
+<p>I work in software engineering and QA. Lately, I keep hearing the same complaints.</p>
+<p>"AI code isn't clean."</p>
+<p>"Developers are becoming lazy."</p>
+<p>"Real engineers write their own code."</p>
+<p>Fine. AI makes mistakes. Sometimes really stupid ones.</p>
+<p>But if I can finish a task in two hours instead of two days, review it properly, and deliver something that works, what exactly am I supposed to feel guilty about?</p>
+<SectionHeading id="1-writing-everything-yourself-isnt-a-flex">1. Writing Everything Yourself Isn't a Flex</SectionHeading>
+<Image src={image1} alt="Stop proving. Start shipping." widths={[480, 800, 1440]} sizes="(max-width: 800px) 90vw, 720px" quality={88} />
+
+<p>Knowing how to write code matters. Writing every line yourself doesn't always add value.</p>
+<p>Give AI the requirement, the project context, and examples of how your team writes code. Let it prepare the first version. Then review it, test it, and fix what's wrong.</p>
+<p>And please, stop turning every small ticket into an engineering masterpiece.</p>
+<p>Five discussions about naming. Three rounds of refactoring. One more abstraction nobody asked for.</p>
+<p>Meanwhile, the actual feature still isn't delivered.</p>
+<p><strong>Make it reliable, secure, and maintainable. Then ship it.</strong></p>
+<p>Your stakeholder has a problem to solve. They aren't judging a coding competition.</p>
+<SectionHeading id="2-automate-the-boring-stuff">2. Automate the Boring Stuff</SectionHeading>
+<Image src={image2} alt="Automate the boring stuff." widths={[480, 800, 1440]} sizes="(max-width: 800px) 90vw, 720px" quality={88} />
+
+<p>Why are engineers still copying updates into Jira, attaching evidence, and writing the same execution summaries every day?</p>
+<p>The information matters. The copy-paste doesn't need to be your job.</p>
+<p>Use MCP to connect your assistant to the tools you use. Let it fetch requirements, prepare test scenarios, collect results, and draft updates.</p>
+<p>Validate the results before anything gets marked as passed or closed.</p>
+<p>The same applies to repetitive testing.</p>
+<p>Open the app. Log in. Fill the form. Click Submit. Take a screenshot. Repeat tomorrow.</p>
+<p>If the flow is stable and you keep repeating it, use Playwright or another suitable automation tool. Let AI help write the test.</p>
+<p><strong>Spend your time finding problems, not repeating clicks.</strong></p>
+<p>Exploratory testing still needs your experience. Checking the same login flow for the hundredth time probably doesn't.</p>
+<SectionHeading id="3-let-ai-check-you-decide">3. Let AI Check. You Decide.</SectionHeading>
+<Image src={image3} alt="Let AI check. You decide." widths={[480, 800, 1440]} sizes="(max-width: 800px) 90vw, 720px" quality={88} />
+
+<p>PR reviews can start with AI checking for obvious bugs, missing tests, error handling, and security issues.</p>
+<p>Give it your coding standards and project context. "Review this PR" is a weak instruction if it knows nothing about your system.</p>
+<p>Then use your own judgment.</p>
+<p>Does this solve the right problem? Could it break another service? Are we adding complexity we don't need?</p>
+<p>AI can confidently generate nonsense. A green test result can still hide a bad test.</p>
+<p><strong>You are responsible for what you approve. Read it. Understand it. Check it.</strong></p>
+<p>Using AI doesn't remove that responsibility.</p>
+<SectionHeading id="4-build-a-workflow-not-just-another-prompt">4. Build a Workflow, Not Just Another Prompt</SectionHeading>
+<Image src={image4} alt="Build a workflow. Not another prompt." widths={[480, 800, 1440]} sizes="(max-width: 800px) 90vw, 720px" quality={88} />
+
+<p>Asking ChatGPT for a function is useful. But you can do more.</p>
+<p>Connect the work:</p>
+<p><strong>Ticket → plan → implementation → tests → human review → status update.</strong></p>
+<p>Add checkpoints where mistakes would matter. Start small. Fix the weak steps before handing the assistant more work.</p>
+<p>Got a task you've never done before? Use AI to break it down, compare approaches, and prepare a first version. Run it and challenge its assumptions.</p>
+<p>You still need to learn. But learning doesn't have to mean spending three days stuck on something a tool could help explain in twenty minutes.</p>
+<p><strong>Learn MCP. Experiment with agents. Give them useful context. Verify their output.</strong></p>
+<p>That's a better use of your time than endlessly arguing about whether AI belongs in engineering.</p>
+<SectionHeading id="5-we-have-bills-to-pay">5. We Have Bills to Pay</SectionHeading>
+<Image src={image5} alt="We have bills to pay." widths={[480, 800, 1440]} sizes="(max-width: 800px) 90vw, 720px" quality={88} />
+
+<p>Some people love writing code. Good for them.</p>
+<p>For many of us, this is also how we support our families, pay EMIs, and put food on the table.</p>
+<p>If AI helps me deliver better work, learn faster, and handle harder tasks, I'm going to use it.</p>
+<p>Does that guarantee my job? No. Nobody can promise that.</p>
+<p>But refusing to learn tools that are changing our work doesn't look like a sensible plan either.</p>
+<p>I'm not interested in proving I can survive without AI.</p>
+<p><strong>I'm interested in doing my job well and staying relevant.</strong></p>
+<p>You don't have to love AI. You don't have to trust it blindly.</p>
+<p>But stop treating it like an attack on your identity.</p>
+<p>Ask yourself: <strong>am I creating more value, or am I just proving I can work harder?</strong></p>

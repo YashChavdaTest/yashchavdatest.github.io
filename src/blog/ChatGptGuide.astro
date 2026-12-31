@@ -1,0 +1,142 @@
+---
+import SectionHeading from './SectionHeading.astro';
+---
+
+<p>AI is no longer a luxury in QA—it’s part of the toolkit. Yet most testers who pay $20/month for ChatGPT Plus (or even $200/month for Pro) barely scratch the surface. They ask for a few test cases and call it a day. That’s like buying a Swiss Army knife and only using the scissors.</p>
+<p>This post breaks down every major ChatGPT feature QA engineers should actually use—step by step, with real workflows. It also clarifies the difference between Plus ($20), Pro ($200), and Business/Enterprise features, so you don’t waste money or miss out.</p>
+<SectionHeading id="heading-1-projects-your-mini-rag-for-qa-work">1. Projects – Your Mini RAG for QA Work</SectionHeading>
+<ul>
+<li><p>Create one project per product/release.</p>
+</li>
+<li><p>Upload PRDs, stories, test templates. Pro supports up to 40 files/project.</p>
+</li>
+<li><p>Add project-specific instructions like “Write test cases in Gherkin format.”</p>
+</li>
+<li><p>Leverage memory so ChatGPT won’t forget what’s inside the project.</p>
+</li>
+</ul>
+<p><strong>Practical QA flow with Projects:</strong></p>
+<ol>
+<li><p>Upload PRD → Ask for acceptance criteria extraction.</p>
+</li>
+<li><p>Generate positive, negative, edge test cases with traceability back to requirements.</p>
+</li>
+<li><p>Build a test plan by uploading your template and asking ChatGPT to fill scope, levels, timelines.</p>
+</li>
+<li><p>When requirements change, re-upload and ask for updated cases or risk matrix.</p>
+</li>
+</ol>
+<SectionHeading id="heading-2-web-search-stop-using-outdated-info">2. Web Search – Stop Using Outdated Info</SectionHeading>
+<p>ChatGPT’s training data is frozen in time. Web search fixes that.</p>
+<ul>
+<li><p>Pull latest REST Assured or Cypress best practices.</p>
+</li>
+<li><p>Check browser support matrices.</p>
+</li>
+<li><p>Verify API deprecations or new security standards.</p>
+</li>
+</ul>
+<p><strong>How:</strong> In any chat → Tools → Search (or <code>/search</code>). ChatGPT cites sources with links.</p>
+<SectionHeading id="heading-3-agent-mode-offload-the-busywork">3. Agent Mode – Offload the Busywork</SectionHeading>
+<p>Agent Mode = ChatGPT acting, not just answering. It uses a virtual browser, connectors, spreadsheets, even code execution.</p>
+<p><strong>QA applications:</strong></p>
+<ul>
+<li><p>Collect competitor QA metrics.</p>
+</li>
+<li><p>Auto-populate weekly status reports.</p>
+</li>
+<li><p>Analyze test execution data in spreadsheets.</p>
+</li>
+<li><p>Pull live Jira/GitHub data via connectors.</p>
+</li>
+</ul>
+<p><em>Limits: Plus = 40 agent messages/month, Pro = 400. Always review before trusting outputs.</em></p>
+<SectionHeading id="heading-4-tasks-automate-qa-reminders">4. Tasks – Automate QA Reminders</SectionHeading>
+<ul>
+<li><p>Daily bug summaries sent at 9AM to stakeholders.</p>
+</li>
+<li><p>Weekly learning nudges (e.g., “Summarize new Playwright features”).</p>
+</li>
+<li><p>Monthly dummy data sets for testing.</p>
+</li>
+</ul>
+<p>Tasks = a QA assistant that runs while you sleep.</p>
+<SectionHeading id="heading-5-api-integration-beyond-the-chat-ui">5. API Integration – Beyond the Chat UI</SectionHeading>
+<p>Subscription ≠ API credits. You buy those separately. Still worth it.</p>
+<ul>
+<li><p>On-the-fly test case generation inside Selenium/Cypress/Playwright.</p>
+</li>
+<li><p>Slack/Teams QA assistant pulling from Jira.</p>
+</li>
+<li><p>Bug triage automation—classify + assign defects.</p>
+</li>
+</ul>
+<SectionHeading id="heading-6-codex-automate-test-code">6. Codex – Automate Test Code</SectionHeading>
+<p>Codex is ChatGPT’s coding brain. Two flavors:</p>
+<ol>
+<li><p><strong>Cloud tasks:</strong> Great for generating large test suites.</p>
+</li>
+<li><p><strong>VS Code extension:</strong> Side-by-side edits, refactoring, incremental updates.</p>
+</li>
+</ol>
+<p>Example: “Add tests for checkout process” → Codex generates scripts in your test harness.</p>
+<SectionHeading id="heading-7-memory-custom-instructions-qa-context-on-tap">7. Memory + Custom Instructions – QA Context on Tap</SectionHeading>
+<ul>
+<li><p>Save your conventions (camelCase endpoints, Gherkin style, test ID patterns).</p>
+</li>
+<li><p>Custom instructions like “Always write Selenium code in Java.”</p>
+</li>
+<li><p>Memory ensures you don’t repeat yourself every chat.</p>
+</li>
+</ul>
+<SectionHeading id="heading-8-canvas-draft-edit-iterate">8. Canvas – Draft, Edit, Iterate</SectionHeading>
+<p>Canvas = collaborative editing mode. Use cases:</p>
+<ul>
+<li><p>Drafting bug reports with inline edits.</p>
+</li>
+<li><p>Iterating on automation scripts with targeted fixes.</p>
+</li>
+<li><p>Comparing test plan versions over time.</p>
+</li>
+</ul>
+<SectionHeading id="heading-9-study-mode-continuous-qa-learning">9. Study Mode – Continuous QA Learning</SectionHeading>
+<ul>
+<li><p>Learn Playwright step by step.</p>
+</li>
+<li><p>Prep for ISTQB with quizzes.</p>
+</li>
+<li><p>Explore new paradigms like contract testing.</p>
+</li>
+</ul>
+<SectionHeading id="heading-10-connectors-deep-research">10. Connectors + Deep Research</SectionHeading>
+<p><strong>Connectors:</strong> Pull live data from GitHub, Drive, or SharePoint. Perfect for linking specs to QA flows.</p>
+<p><strong>Deep Research (Pro only):</strong> AI agent that produces structured reports with citations. Ideal for analyzing OWASP changes, compliance benchmarks, or competitor QA strategies.</p>
+<SectionHeading id="heading-11-practical-qa-prompt-templates">11. Practical QA Prompt Templates</SectionHeading>
+<ul>
+<li><p>“Generate positive, negative, edge test cases for registration page.”</p>
+</li>
+<li><p>“Write Selenium/Java code for login validation.”</p>
+</li>
+<li><p>“Summarize impact of recent API change on regression scope.”</p>
+</li>
+<li><p>“Draft a bug report with repro steps, severity, priority.”</p>
+</li>
+<li><p>“Prioritize this test case list based on risk.”</p>
+</li>
+</ul>
+<SectionHeading id="heading-12-best-practices-and-cautions">12. Best Practices (and Cautions)</SectionHeading>
+<ul>
+<li><p>Always validate outputs. AI hallucinates.</p>
+</li>
+<li><p>Provide full context. Upload docs, don’t just paste fragments.</p>
+</li>
+<li><p>Avoid sensitive data. Use connectors for secure access.</p>
+</li>
+<li><p>Monitor feature/task limits.</p>
+</li>
+<li><p>Stay updated—plans and features shift quickly.</p>
+</li>
+</ul>
+<SectionHeading id="heading-conclusion">Conclusion</SectionHeading>
+<p>If you’re only using ChatGPT for writing test cases, you’re leaving 80% of its value on the table. For $20/month, you get a QA copilot that can manage projects, research best practices, write code, schedule tasks, and even learn with you. For $200/month, it becomes a research and automation powerhouse.</p>
+<p>The future of QA isn’t just faster test case writing—it’s AI-augmented quality engineering. Use these features well, and ChatGPT becomes less of a chatbot, more of a teammate.</p>

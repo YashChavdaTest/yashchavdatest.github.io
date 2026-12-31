@@ -1,0 +1,60 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { Image } from 'astro:assets';
+import image1 from './images/ProductChallenge-1.png';
+---
+
+<p>I took on a 30-day product-building challenge. I made meaningful progress for 15 days, then hit a wall. Here’s what went wrong, what I learned, and how I’m rebooting with a tighter MVP.</p>
+<SectionHeading id="heading-where-things-went-wrong">Where Things Went Wrong</SectionHeading>
+<ul>
+<li><p><strong>Missing product fundamentals:</strong> I jumped into building without a solid product development baseline.</p>
+</li>
+<li><p><strong>Too many features at once:</strong> Bloat created decision fatigue and slowed everything down.</p>
+</li>
+<li><p><strong>No routine or structure:</strong> Inconsistent work patterns killed momentum.</p>
+</li>
+<li><p><strong>Chasing big bursts, not consistency:</strong> I aimed for massive daily changes instead of steady, incremental progress.</p>
+</li>
+</ul>
+<blockquote>
+<p>Result: overwhelm, loss of clarity, and eventually a stop.</p>
+</blockquote>
+<p><Image src={image1} alt="A missed calendar date and a falling trend line behind a frustrated developer." widths={[480, 800, 1440]} sizes="(max-width: 800px) 90vw, 720px" quality={88} /></p>
+<SectionHeading id="heading-key-takeaways">Key Takeaways</SectionHeading>
+<ul>
+<li><p>Fifteen days of progress still beats zero.</p>
+</li>
+<li><p>You can’t rely only on “vibe coding.” Process and discipline matter.</p>
+</li>
+<li><p>Learn product basics before scaling features.</p>
+</li>
+<li><p>Quality over feature count, every time.</p>
+</li>
+</ul>
+<SectionHeading id="heading-so-whats-next">So, What’s Next?</SectionHeading>
+<p>I’m not abandoning the challenge. I’m restarting it with a clear <strong>MVP mindset</strong>: fewer features, only the ones that matter, shipped end-to-end.</p>
+<ol>
+<li><p>Define the smallest usable product that proves value.</p>
+</li>
+<li><p>Ship in vertical slices, not horizontal layers.</p>
+</li>
+<li><p>Measure usage and adjust; avoid blind feature stacking.</p>
+</li>
+</ol>
+<SectionHeading id="heading-the-product-im-building">The Product I’m Building</SectionHeading>
+<SectionHeading level={3} id="heading-what-it-is">What it is</SectionHeading>
+<p>A <strong>document-based RAG (Retrieval-Augmented Generation) tool</strong>. Upload project documents and query them through AI conversations.</p>
+<SectionHeading level={3} id="heading-why-build-it-when-many-exist">Why build it when many exist?</SectionHeading>
+<ul>
+<li><p><strong>Azure-native:</strong> Built to live cleanly in the Azure ecosystem.</p>
+</li>
+<li><p><strong>Project-based architecture:</strong> Each project has its own knowledge base, making queries and reporting scoped and faster.</p>
+</li>
+<li><p><strong>Reporting-ready:</strong> Generate project-specific summaries and insights without mixing data across projects.</p>
+</li>
+</ul>
+<SectionHeading id="heading-quick-qampa">Quick Q&amp;A</SectionHeading>
+<p><strong>Are you going to attempt the challenge again?</strong></p>
+<p>Yes. I’ll complete it with an MVP approach and disciplined scope.</p>
+<p><strong>What makes your tool different?</strong></p>
+<p>Azure-native, project-scoped knowledge bases, and reporting designed around real project workflows.</p>
